@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 365" width="960" height="365" role="img" aria-label="slopgate End-to-End Verification Pipeline">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+    </marker>
+    <marker id="arrowRose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185" />
+    </marker>
+  </defs>
+
+  <rect width="960" height="365" rx="14" fill="url(#bgGrad)" stroke="#30363d" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="32" y="38" fill="#f0f6fc" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700">slopgate Deterministic Verification Pipeline</text>
+  <text x="32" y="58" fill="#8b949e" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5">Discover files &amp; git hunks &#x2192; Parse TS/JS AST &amp; Python blocks &#x2192; Detect clones &amp; regression scars &#x2192; Gate or safely auto-fix</text>
+
+  <!-- Stage 1 -->
+  <rect x="28" y="84" width="166" height="156" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
+  <rect x="28" y="84" width="166" height="28" rx="10" fill="#1f2937" />
+  <rect x="28" y="102" width="166" height="10" fill="#1f2937" />
+  <text x="40" y="103" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">1. SCOPE &amp; DIFF</text>
+  <text x="40" y="132" fill="#e6edf3" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">Target Discovery</text>
+  <text x="40" y="154" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#x2022; .slopgate.json config</text>
+  <text x="40" y="172" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#x2022; --diff / --staged hunks</text>
+  <text x="40" y="190" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#x2022; Include / ignore globs</text>
+  <text x="40" y="208" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#x2022; Reasoned ignores</text>
+  <text x="40" y="229" fill="#7ee787" font-family="ui-monospace, monospace" font-size="10">config.ts + git.ts</text>
+
+  <line x1="194" y1="162" x2="216" y2="162" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowCyan)" />
+
+  <!-- Stage 2 -->
+  <rect x="220" y="84" width="174" height="156" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
+  <rect x="220" y="84" width="174" height="28" rx="10" fill="#1f2937" />
+  <rect x="220" y="102" width="174" height="10" fill="#1f2937" />
+  <text x="232" y="103" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">2. AST &amp; LEXER</text>
+  <text x="232" y="132" fill="#e6edf3" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">SLOP-001 .. 043</text>
+  <text x="232" y="154" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#x2022; TS Compiler AST walk</text>
+  <text x="232" y="172" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#x2022; Python block scanner</text>
+  <text x="232" y="190" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#x2022; Catch, stubs &amp; any</text>
+  <text x="232" y="208" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#x2022; Unused imports &amp; bloat</text>
+  <text x="232" y="229" fill="#7ee787" font-family="ui-monospace, monospace" font-size="10">ts + py-analyzer.ts</text>
+
+  <line x1="394" y1="162" x2="416" y2="162" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowCyan)" />
+
+  <!-- Stage 3 -->
+  <rect x="420" y="84" width="166" height="156" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
+  <rect x="420" y="84" width="166" height="28" rx="10" fill="#1f2937" />
+  <rect x="420" y="102" width="166" height="10" fill="#1f2937" />
+  <text x="432" y="103" fill="#f59e0b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">3. CLONES &amp; SCARS</text>
+  <text x="432" y="132" fill="#e6edf3" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">SLOP-050 &amp; SCARs</text>
+  <text x="432" y="154" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#x2022; 5-gram AST shingles</text>
+  <text x="432" y="172" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#x2022; Alpha-renamed clones</text>
+  <text x="432" y="190" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#x2022; Built-in security scars</text>
+  <text x="432" y="208" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#x2022; Project scars.json</text>
+  <text x="432" y="229" fill="#7ee787" font-family="ui-monospace, monospace" font-size="10">clones.ts + scars.ts</text>
+
+  <line x1="586" y1="162" x2="608" y2="162" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowCyan)" />
+
+  <!-- Stage 4 -->
+  <rect x="612" y="84" width="166" height="156" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2" />
+  <rect x="612" y="84" width="166" height="28" rx="10" fill="#1f2937" />
+  <rect x="612" y="102" width="166" height="10" fill="#1f2937" />
+  <text x="624" y="103" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">4. GATE &amp; FIXER</text>
+  <text x="624" y="132" fill="#e6edf3" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">Ratchet &amp; Clean</text>
+  <text x="624" y="154" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#x2022; Baseline fingerprint</text>
+  <text x="624" y="172" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#x2022; Score &amp; density calc</text>
+  <text x="624" y="190" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#x2022; Safe reverse-offset fix</text>
+  <text x="624" y="208" fill="#8b949e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">&#x2022; Post-edit syntax guard</text>
+  <text x="624" y="229" fill="#7ee787" font-family="ui-monospace, monospace" font-size="10">scanner.ts + fixer.ts</text>
+
+  <!-- Verdict Branches -->
+  <path d="M 778 140 L 800 140 L 800 121 L 814 121" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#arrowGreen)" />
+  <path d="M 778 186 L 800 186 L 800 205 L 814 205" fill="none" stroke="#fb7185" stroke-width="2" marker-end="url(#arrowRose)" />
+
+  <!-- PASS Box -->
+  <rect x="818" y="84" width="114" height="72" rx="10" fill="#052e16" stroke="#10b981" stroke-width="1.5" />
+  <text x="832" y="109" fill="#34d399" font-family="ui-monospace, monospace" font-size="13" font-weight="700">PASS</text>
+  <text x="832" y="128" fill="#a7f3d0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Exit 0 &#x2022; Clean</text>
+  <text x="832" y="144" fill="#6ee7b7" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">Score &#x2265; minScore</text>
+
+  <!-- FAIL Box -->
+  <rect x="818" y="168" width="114" height="72" rx="10" fill="#2e0b16" stroke="#f43f5e" stroke-width="1.5" />
+  <text x="832" y="193" fill="#fb7185" font-family="ui-monospace, monospace" font-size="13" font-weight="700">FAIL</text>
+  <text x="832" y="212" fill="#fecdd3" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Exit 1 &#x2022; Blocked</text>
+  <text x="832" y="228" fill="#fda4af" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">Slop / Scar Hit</text>
+
+  <!-- Bottom Strip -->
+  <rect x="28" y="264" width="904" height="74" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1" />
+  <text x="44" y="290" fill="#e6edf3" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700">Zero-LLM Local Execution &amp; Agent-Ready Outputs</text>
+  <text x="44" y="314" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">Formats: --format text | json | markdown | sarif    Subcommands: scan | fix | scar | baseline | init | rules    Agent: SKILL.md</text>
+</svg>

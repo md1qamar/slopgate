@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 415" width="960" height="415" role="img" aria-label="slopgate Verified CLI Output Comparison: Clean Repo vs Sloppy Patch">
+  <defs>
+    <linearGradient id="termBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="415" rx="14" fill="url(#termBg)" stroke="#30363d" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="28" y="34" fill="#f0f6fc" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700">Verified CLI Runs: Clean Codebase vs. Sloppy Agent Patch</text>
+  <text x="28" y="53" fill="#8b949e" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">Deterministic AST scoring, regression scar hits, and syntax-checked dry-run diffs (Exit 0 vs. Exit 1)</text>
+
+  <!-- Left Terminal: Clean (PASS) -->
+  <rect x="24" y="70" width="444" height="321" rx="10" fill="#0b0f14" stroke="#10b981" stroke-width="1.3" />
+  <rect x="24" y="70" width="444" height="30" rx="10" fill="#161b22" />
+  <rect x="24" y="88" width="444" height="12" fill="#161b22" />
+  <circle cx="42" cy="85" r="5" fill="#ef4444" />
+  <circle cx="58" cy="85" r="5" fill="#f59e0b" />
+  <circle cx="74" cy="85" r="5" fill="#10b981" />
+  <text x="94" y="89" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">PASS &#x2022; slopgate src/ (Exit 0)</text>
+
+  <text x="38" y="122" fill="#7ee787" font-family="ui-monospace, monospace" font-size="11">$ node dist/cli.js scan src --fail-on low</text>
+  <text x="38" y="148" fill="#34d399" font-family="ui-monospace, monospace" font-size="11" font-weight="700">slopgate v0.1.0 :: PASS (score 100/100)</text>
+  <text x="38" y="166" fill="#8b949e" font-family="ui-monospace, monospace" font-size="10.5">Scope: full scan | Density: 0/100 LOC</text>
+  <text x="38" y="182" fill="#8b949e" font-family="ui-monospace, monospace" font-size="10.5">Files: 14 (3072 LOC) | Scars: 5 | 586ms</text>
+  <text x="38" y="198" fill="#a5d6ff" font-family="ui-monospace, monospace" font-size="10.5">Counts: crit=0, high=0, med=0, low=0</text>
+  <text x="38" y="220" fill="#34d399" font-family="ui-monospace, monospace" font-size="10.5">No slop or regression scar findings.</text>
+
+  <line x1="38" y1="238" x2="452" y2="238" stroke="#21262d" stroke-width="1" />
+
+  <text x="38" y="260" fill="#7ee787" font-family="ui-monospace, monospace" font-size="11">$ node dist/cli.js scar validate</text>
+  <text x="38" y="282" fill="#34d399" font-family="ui-monospace, monospace" font-size="10.5">[OK] SCAR-001  Dynamic eval / Function</text>
+  <text x="38" y="298" fill="#34d399" font-family="ui-monospace, monospace" font-size="10.5">[OK] SCAR-002  Interpolated shell exec</text>
+  <text x="38" y="314" fill="#34d399" font-family="ui-monospace, monospace" font-size="10.5">[OK] SCAR-003  Python shell=True</text>
+  <text x="38" y="330" fill="#34d399" font-family="ui-monospace, monospace" font-size="10.5">[OK] SCAR-004  Auth Math.random() guard</text>
+  <text x="38" y="346" fill="#34d399" font-family="ui-monospace, monospace" font-size="10.5">[OK] SCAR-005  NaN / typeof === "array"</text>
+  <text x="38" y="372" fill="#8b949e" font-family="ui-monospace, monospace" font-size="10.5">All antiExamples caught; goodExamples clean.</text>
+
+  <!-- Right Terminal: Sloppy Patch (FAIL + Fix Preview) -->
+  <rect x="492" y="70" width="444" height="321" rx="10" fill="#0b0f14" stroke="#f43f5e" stroke-width="1.3" />
+  <rect x="492" y="70" width="444" height="30" rx="10" fill="#161b22" />
+  <rect x="492" y="88" width="444" height="12" fill="#161b22" />
+  <circle cx="510" cy="85" r="5" fill="#ef4444" />
+  <circle cx="526" cy="85" r="5" fill="#f59e0b" />
+  <circle cx="542" cy="85" r="5" fill="#10b981" />
+  <text x="562" y="89" fill="#fb7185" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">FAIL &#x2022; demo/auth.ts (Exit 1)</text>
+
+  <text x="506" y="122" fill="#7ee787" font-family="ui-monospace, monospace" font-size="11">$ node dist/cli.js scan demo --no-color</text>
+  <text x="506" y="148" fill="#fb7185" font-family="ui-monospace, monospace" font-size="11" font-weight="700">slopgate v0.1.0 :: FAIL (score 35/100)</text>
+  <text x="506" y="166" fill="#8b949e" font-family="ui-monospace, monospace" font-size="10.5">Counts: crit=1, high=2, med=3, low=1 (72ms)</text>
+
+  <text x="506" y="190" fill="#fb7185" font-family="ui-monospace, monospace" font-size="10">[CRITICAL] SLOP-010 auth.ts:8  Empty catch {}</text>
+  <text x="506" y="206" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="10">[HIGH]     SLOP-001 auth.ts:3  Explicit `any`</text>
+  <text x="506" y="222" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="10">[HIGH]     SCAR-004 auth.ts:7  Auth Math.random</text>
+  <text x="506" y="238" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="10">[MEDIUM]   SLOP-040 auth.ts:1  Unused imports [fix]</text>
+  <text x="506" y="254" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="10">[MEDIUM]   SLOP-032 auth.ts:9  debugger; [fix]</text>
+  <text x="506" y="270" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="10">[LOW]      SLOP-030 auth.ts:6  Restatement [fix]</text>
+
+  <line x1="506" y1="286" x2="920" y2="286" stroke="#21262d" stroke-width="1" />
+
+  <text x="506" y="306" fill="#7ee787" font-family="ui-monospace, monospace" font-size="11">$ node dist/cli.js fix demo --dry-run</text>
+  <text x="506" y="324" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="10">slopgate fix (DRY-RUN): 3 edits across 1 file(s)</text>
+  <text x="506" y="342" fill="#fb7185" font-family="ui-monospace, monospace" font-size="10">-import { readFileSync, writeFileSync } from 'node:fs';</text>
+  <text x="506" y="358" fill="#fb7185" font-family="ui-monospace, monospace" font-size="10">-    // Return parsed token</text>
+  <text x="506" y="374" fill="#fb7185" font-family="ui-monospace, monospace" font-size="10">-  debugger;</text>
+</svg>

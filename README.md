@@ -1,13 +1,16 @@
 # slopgate
 
+![slopgate — AST Slop Detector & Regression Scar Gate](./docs/images/hero-banner.jpg)
+
 **Zero-LLM AST slop detector, structural clone finder, diff-aware quality gate, and zero-repeat-regression scar ledger for developers and coding agents.**
 
-100% local execution. No API keys required. Backed by the real TypeScript Compiler AST parser and a Python structural lexer.
+100% local execution. No API keys required. Backed by the TypeScript Compiler AST parser and a string-aware Python structural lexer.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-339933.svg)](https://nodejs.org/)
 [![Agent Skills Standard](https://img.shields.io/badge/Agent_Skills-SKILL.md-black.svg)](./SKILL.md)
 [![SARIF 2.1.0](https://img.shields.io/badge/SARIF-2.1.0-38bdf8.svg)](#ci--coding-agent-integration)
+[![Zero-LLM AST](https://img.shields.io/badge/AST-TypeScript_%2B_Python-a78bfa.svg)](#architecture)
 
 ---
 
@@ -22,6 +25,8 @@ AI coding agents ship features quickly, yet routinely introduce subtle structura
 
 `slopgate` solves all four deterministically in milliseconds—no LLM calls, no regex-in-string false positives, and safe AST-verified fixes.
 
+![slopgate Deterministic Verification Pipeline](./docs/images/slopgate-pipeline.svg)
+
 ---
 
 ## Quick Start
@@ -33,13 +38,16 @@ npm install
 npm run build
 ```
 
-Run `slopgate` against a folder, file, or git diff:
+Run `slopgate` against a directory, file, or git diff:
 
 ```bash
 node dist/cli.js scan demo --no-color
 ```
 
-Verified CLI output on a sample file (`demo/auth.ts`):
+![slopgate Verified CLI Runs: Clean Codebase vs. Sloppy Agent Patch](./docs/images/terminal-showcase.svg)
+
+<details>
+<summary>Verified CLI output: Sloppy agent sample (FAIL 35/100)</summary>
 
 ```text
 slopgate v0.1.0 :: FAIL (score 35/100, density 70/100 LOC)
@@ -76,13 +84,17 @@ Counts: critical=1, high=2, medium=3, low=1 | failOn=high, minScore=0
   fix: Delete redundant narration or rewrite the comment to explain invariants, edge cases, or trade-offs.
 ```
 
-Preview and apply provably safe deterministic fixes (`SLOP-030`, `SLOP-032`, `SLOP-040`):
+</details>
+
+Preview and apply provably safe deterministic fixes (`SLOP-030`, `SLOP-032`, `SLOP-040`) back-to-front with post-edit syntax validation:
 
 ```bash
 node dist/cli.js fix demo --dry-run
+node dist/cli.js fix demo --apply
 ```
 
-Verified dry-run diff output:
+<details>
+<summary>Verified dry-run diff output &amp; self-check on slopgate src/ (PASS 100/100)</summary>
 
 ```text
 slopgate fix (DRY-RUN): 3 edits across 1 file(s)
@@ -108,9 +120,13 @@ Counts: critical=0, high=0, medium=0, low=0 | failOn=low, minScore=0
 No slop or regression scar findings detected.
 ```
 
+</details>
+
 ---
 
 ## Core Workflows
+
+![slopgate Zero-Repeat-Regression Loop: Scar Ledger & Diff Ratchet](./docs/images/scar-ratchet-flow.svg)
 
 ### 1. Diff-Aware PR & Pre-Commit Gating
 
@@ -158,19 +174,24 @@ Inline suppressions require a mandatory reason (`// slopgate-ignore SLOP-010: mi
 - **JSON Output:** `slopgate scan --json` for automated agent pipelines.
 - **Agent Skill:** Ships with [SKILL.md](./SKILL.md) following the Agent Skills open standard.
 
+```yaml
+- name: Gate PR diff with slopgate
+  run: npx slopgate scan --diff origin/main --fail-on high --sarif > slopgate.sarif
+```
+
 ---
 
 ## Rule Summary
 
-| Range | Category | Examples |
-| --- | --- | --- |
-| `SLOP-001`..`004` | Type & Lint Escapes | Explicit `any`, unjustified `@ts-ignore`, postfix `!`, blanket `eslint-disable` / `# type: ignore` |
-| `SLOP-010`..`013` | Silent Failures | Empty `catch {}`, swallow-only catch, `.catch(() => {})`, bare Python `except:` / `pass` |
-| `SLOP-020`..`022` | Stubs & Markers | `"not implemented"` / `NotImplementedError`, unresolved marker comments, empty named functions |
-| `SLOP-030`..`033` | Comment & Debug Noise | Obvious-restatement comments, trivial JSDoc restatements, `debugger`/`breakpoint()`, debug probes |
-| `SLOP-040`..`043` | Dead Code & Complexity | Unused imports, unreachable statements, identical `if`/`else` or self-assignments, deep nesting |
-| `SLOP-050` | AST Duplication | Structural 5-gram shingle clones across functions with renamed identifiers (`Jaccard >= 0.82`) |
-| `SCAR-001`..`005` | Built-in Scars | `eval`/`Function`, shell interpolation, `shell=True`, weak auth `Math.random()`, `=== NaN` |
+| Range | Category | Examples | Auto-Fix |
+| --- | --- | --- | --- |
+| `SLOP-001`..`004` | Type & Lint Escapes | Explicit `any`, unjustified `@ts-ignore`, postfix `!`, blanket `eslint-disable` / `# type: ignore` | — |
+| `SLOP-010`..`013` | Silent Failures | Empty `catch {}`, swallow-only catch, `.catch(() => {})`, bare Python `except:` / `pass` | — |
+| `SLOP-020`..`022` | Stubs & Markers | `"not implemented"` / `NotImplementedError`, unresolved marker comments, empty named functions | — |
+| `SLOP-030`..`033` | Comment & Debug Noise | Obvious-restatement comments, trivial JSDoc restatements, `debugger`/`breakpoint()`, debug probes | `SLOP-030`, `SLOP-032` |
+| `SLOP-040`..`043` | Dead Code & Complexity | Unused imports, unreachable statements, identical `if`/`else` or self-assignments, deep nesting | `SLOP-040` |
+| `SLOP-050` | AST Duplication | Structural 5-gram shingle clones across functions with renamed identifiers (`Jaccard >= 0.82`) | — |
+| `SCAR-001`..`005` | Built-in Scars | `eval`/`Function`, shell interpolation, `shell=True`, weak auth `Math.random()`, `=== NaN` | — |
 
 Run `slopgate rules` or `slopgate scar list` for the full live catalog.
 
